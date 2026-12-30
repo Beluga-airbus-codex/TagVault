@@ -1,0 +1,373 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* TagVaultApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000001 /* TagVaultApp.swift */; };
+		A10000010000000000000002 /* NDEFRecordItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000002 /* NDEFRecordItem.swift */; };
+		A10000010000000000000003 /* NFCTagSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000003 /* NFCTagSnapshot.swift */; };
+		A10000010000000000000004 /* SavedTag.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000004 /* SavedTag.swift */; };
+		A10000010000000000000005 /* NFCManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000005 /* NFCManager.swift */; };
+		A10000010000000000000006 /* TagStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000006 /* TagStore.swift */; };
+		A10000010000000000000007 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000007 /* AppTheme.swift */; };
+		A10000010000000000000008 /* NFCPulseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000008 /* NFCPulseView.swift */; };
+		A10000010000000000000009 /* PlatformNoticeBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000009 /* PlatformNoticeBanner.swift */; };
+		A10000010000000000000010 /* SavedTagRowCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000010 /* SavedTagRowCard.swift */; };
+		A10000010000000000000011 /* ScannedTagCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000011 /* ScannedTagCard.swift */; };
+		A10000010000000000000012 /* StatusBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000012 /* StatusBannerView.swift */; };
+		A10000010000000000000013 /* NFCUnavailableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000013 /* NFCUnavailableView.swift */; };
+		A10000010000000000000014 /* RenameTagSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000014 /* RenameTagSheet.swift */; };
+		A10000010000000000000015 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000015 /* RootTabView.swift */; };
+		A10000010000000000000016 /* SaveTagSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000016 /* SaveTagSheet.swift */; };
+		A10000010000000000000017 /* SavedTagsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000017 /* SavedTagsView.swift */; };
+		A10000010000000000000018 /* ScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000018 /* ScannerView.swift */; };
+		A10000010000000000000019 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000019 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		B10000010000000000000000 /* TagVault.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TagVault.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000010000000000000001 /* TagVaultApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagVaultApp.swift; sourceTree = "<group>"; };
+		B10000010000000000000002 /* NDEFRecordItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NDEFRecordItem.swift; sourceTree = "<group>"; };
+		B10000010000000000000003 /* NFCTagSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NFCTagSnapshot.swift; sourceTree = "<group>"; };
+		B10000010000000000000004 /* SavedTag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedTag.swift; sourceTree = "<group>"; };
+		B10000010000000000000005 /* NFCManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NFCManager.swift; sourceTree = "<group>"; };
+		B10000010000000000000006 /* TagStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagStore.swift; sourceTree = "<group>"; };
+		B10000010000000000000007 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		B10000010000000000000008 /* NFCPulseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NFCPulseView.swift; sourceTree = "<group>"; };
+		B10000010000000000000009 /* PlatformNoticeBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformNoticeBanner.swift; sourceTree = "<group>"; };
+		B10000010000000000000010 /* SavedTagRowCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedTagRowCard.swift; sourceTree = "<group>"; };
+		B10000010000000000000011 /* ScannedTagCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannedTagCard.swift; sourceTree = "<group>"; };
+		B10000010000000000000012 /* StatusBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBannerView.swift; sourceTree = "<group>"; };
+		B10000010000000000000013 /* NFCUnavailableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NFCUnavailableView.swift; sourceTree = "<group>"; };
+		B10000010000000000000014 /* RenameTagSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenameTagSheet.swift; sourceTree = "<group>"; };
+		B10000010000000000000015 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		B10000010000000000000016 /* SaveTagSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveTagSheet.swift; sourceTree = "<group>"; };
+		B10000010000000000000017 /* SavedTagsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedTagsView.swift; sourceTree = "<group>"; };
+		B10000010000000000000018 /* ScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerView.swift; sourceTree = "<group>"; };
+		B10000010000000000000019 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B10000010000000000000020 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B10000010000000000000021 /* TagVault.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TagVault.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C10000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D10000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				D10000010000000000000002 /* TagVault */,
+				D10000010000000000000009 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D10000010000000000000002 /* TagVault */ = {
+			isa = PBXGroup;
+			children = (
+				D10000010000000000000003 /* App */,
+				D10000010000000000000004 /* Models */,
+				D10000010000000000000005 /* Services */,
+				D10000010000000000000006 /* Views */,
+				D10000010000000000000007 /* Components */,
+				D10000010000000000000008 /* Resources */,
+			);
+			path = TagVault;
+			sourceTree = "<group>";
+		};
+		D10000010000000000000003 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B10000010000000000000001 /* TagVaultApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		D10000010000000000000004 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B10000010000000000000002 /* NDEFRecordItem.swift */,
+				B10000010000000000000003 /* NFCTagSnapshot.swift */,
+				B10000010000000000000004 /* SavedTag.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		D10000010000000000000005 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				B10000010000000000000005 /* NFCManager.swift */,
+				B10000010000000000000006 /* TagStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		D10000010000000000000006 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B10000010000000000000015 /* RootTabView.swift */,
+				B10000010000000000000018 /* ScannerView.swift */,
+				B10000010000000000000017 /* SavedTagsView.swift */,
+				B10000010000000000000016 /* SaveTagSheet.swift */,
+				B10000010000000000000014 /* RenameTagSheet.swift */,
+				B10000010000000000000013 /* NFCUnavailableView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		D10000010000000000000007 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				B10000010000000000000007 /* AppTheme.swift */,
+				B10000010000000000000008 /* NFCPulseView.swift */,
+				B10000010000000000000009 /* PlatformNoticeBanner.swift */,
+				B10000010000000000000010 /* SavedTagRowCard.swift */,
+				B10000010000000000000011 /* ScannedTagCard.swift */,
+				B10000010000000000000012 /* StatusBannerView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		D10000010000000000000008 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B10000010000000000000019 /* Assets.xcassets */,
+				B10000010000000000000020 /* Info.plist */,
+				B10000010000000000000021 /* TagVault.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		D10000010000000000000009 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B10000010000000000000000 /* TagVault.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E10000010000000000000001 /* TagVault */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F10000010000000000000002 /* Build configuration list for PBXNativeTarget "TagVault" */;
+			buildPhases = (
+				C10000010000000000000002 /* Sources */,
+				C10000010000000000000001 /* Frameworks */,
+				C10000010000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TagVault;
+			productName = TagVault;
+			productReference = B10000010000000000000000 /* TagVault.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E20000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					E10000010000000000000001 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = F10000010000000000000001 /* Build configuration list for PBXProject "TagVault" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ru;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ru,
+				en,
+				Base,
+			);
+			mainGroup = D10000010000000000000001;
+			productRefGroup = D10000010000000000000009 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E10000010000000000000001 /* TagVault */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C10000010000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000019 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C10000010000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000001 /* TagVaultApp.swift in Sources */,
+				A10000010000000000000002 /* NDEFRecordItem.swift in Sources */,
+				A10000010000000000000003 /* NFCTagSnapshot.swift in Sources */,
+				A10000010000000000000004 /* SavedTag.swift in Sources */,
+				A10000010000000000000005 /* NFCManager.swift in Sources */,
+				A10000010000000000000006 /* TagStore.swift in Sources */,
+				A10000010000000000000007 /* AppTheme.swift in Sources */,
+				A10000010000000000000008 /* NFCPulseView.swift in Sources */,
+				A10000010000000000000009 /* PlatformNoticeBanner.swift in Sources */,
+				A10000010000000000000010 /* SavedTagRowCard.swift in Sources */,
+				A10000010000000000000011 /* ScannedTagCard.swift in Sources */,
+				A10000010000000000000012 /* StatusBannerView.swift in Sources */,
+				A10000010000000000000013 /* NFCUnavailableView.swift in Sources */,
+				A10000010000000000000014 /* RenameTagSheet.swift in Sources */,
+				A10000010000000000000015 /* RootTabView.swift in Sources */,
+				A10000010000000000000016 /* SaveTagSheet.swift in Sources */,
+				A10000010000000000000017 /* SavedTagsView.swift in Sources */,
+				A10000010000000000000018 /* ScannerView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		F20000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		F20000010000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F20000010000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TagVault/Resources/TagVault.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TagVault/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tagvault.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F20000010000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TagVault/Resources/TagVault.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TagVault/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tagvault.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F10000010000000000000001 /* Build configuration list for PBXProject "TagVault" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F20000010000000000000001 /* Debug */,
+				F20000010000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F10000010000000000000002 /* Build configuration list for PBXNativeTarget "TagVault" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F20000010000000000000003 /* Debug */,
+				F20000010000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E20000010000000000000001 /* Project object */;
+}

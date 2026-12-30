@@ -1,0 +1,10 @@
+.DS_Store
+build/
+DerivedData/
+Payload/
+*.ipa
+*.xcarchive
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+.swiftpm/

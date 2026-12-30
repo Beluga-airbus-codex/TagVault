@@ -37,9 +37,20 @@ struct ScannerView: View {
                     scannerHeroCard
 
                     if let snapshot = nfcManager.lastScannedTag {
-                        ScannedTagCard(snapshot: snapshot) {
-                            snapshotToSave = snapshot
-                        }
+                        ScannedTagCard(
+                            snapshot: snapshot,
+                            onSaveTapped: {
+                                snapshotToSave = snapshot
+                            },
+                            onRepeatTapped: {
+                                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                                nfcManager.startRepeating(snapshot: snapshot)
+                            },
+                            onRescanTapped: {
+                                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                nfcManager.startScanning()
+                            }
+                        )
                     }
 
                     PlatformNoticeBanner()
@@ -136,6 +147,25 @@ struct ScannerView: View {
             .buttonStyle(.plain)
             .disabled(nfcManager.isSessionActive)
             .opacity(nfcManager.isSessionActive ? 0.72 : 1)
+
+            if nfcManager.canRepeatLastWrite, let label = nfcManager.lastRepeatedLabel {
+                Button {
+                    UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                    nfcManager.repeatLastWrite()
+                } label: {
+                    Label("Повторить запись: \(label)", systemImage: "arrow.triangle.2.circlepath")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .background(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .fill(AppTheme.surfaceElevated)
+                        )
+                        .foregroundStyle(AppTheme.cyan)
+                }
+                .buttonStyle(.plain)
+                .disabled(nfcManager.isSessionActive)
+            }
         }
         .surfaceCard(cornerRadius: 24, padding: 20)
     }

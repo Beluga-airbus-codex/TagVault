@@ -33,6 +33,36 @@ struct SavedTagsView: View {
                     .padding(.bottom, 6)
                 }
 
+                if nfcManager.canRepeatLastWrite, let label = nfcManager.lastRepeatedLabel {
+                    Button {
+                        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                        nfcManager.repeatLastWrite()
+                    } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: "arrow.triangle.2.circlepath.circle.fill")
+                            Text("Повторить NFC: \(label)")
+                                .lineLimit(1)
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                        .padding(.horizontal, 14)
+                        .background(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .fill(AppTheme.accentSoft)
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .strokeBorder(AppTheme.accent.opacity(0.35), lineWidth: 1)
+                        )
+                        .foregroundStyle(AppTheme.cyan)
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(nfcManager.isSessionActive)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 6)
+                }
+
                 content
             }
             .background(AppTheme.background.ignoresSafeArea())

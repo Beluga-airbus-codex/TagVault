@@ -1,11 +1,14 @@
 import SwiftUI
 
 struct NFCUnavailableView: View {
+    let onRetryCheck: () -> Void
+    let onContinueAnyway: () -> Void
+
     var body: some View {
         ZStack {
             AppTheme.background.ignoresSafeArea()
 
-            VStack(spacing: 24) {
+            VStack(spacing: 22) {
                 Spacer()
 
                 ZStack {
@@ -29,19 +32,43 @@ struct NFCUnavailableView: View {
                 }
 
                 VStack(spacing: 10) {
-                    Text("NFC не поддерживается")
+                    Text("NFC недоступен")
                         .font(.title2.bold())
                         .foregroundStyle(AppTheme.textPrimary)
 
-                    Text("Это устройство не оснащено NFC-модулем или не поддерживает чтение и запись меток. Для работы приложения требуется физический iPhone с поддержкой CoreNFC.")
+                    Text("iOS сообщает, что CoreNFC не активен. Если на вашем iPhone есть NFC-модуль, убедитесь, что приложение установлено с NFC-правами (entitlements) — бесплатная подпись Apple ID в AltStore/Sideloadly отключает доступ к NFC.")
                         .font(.subheadline)
                         .foregroundStyle(AppTheme.textSecondary)
                         .multilineTextAlignment(.center)
-                        .padding(.horizontal, 12)
+                        .padding(.horizontal, 8)
+                }
+
+                VStack(spacing: 10) {
+                    Button(action: onRetryCheck) {
+                        Label("Проверить снова", systemImage: "arrow.clockwise")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 13)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(AppTheme.accent)
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+                    Button(action: onContinueAnyway) {
+                        Text("Открыть приложение")
+                            .font(.subheadline.weight(.medium))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 12)
+                            .background(
+                                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                    .fill(AppTheme.surface)
+                            )
+                            .foregroundStyle(AppTheme.textPrimary)
+                    }
+                    .buttonStyle(.plain)
                 }
 
                 PlatformNoticeBanner()
-                    .padding(.top, 8)
 
                 Spacer()
             }

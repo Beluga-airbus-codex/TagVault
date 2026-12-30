@@ -3,11 +3,12 @@ import SwiftUI
 struct RootTabView: View {
     @Environment(TagStore.self) private var tagStore
 
-    private let isNFCAvailable = NFCManager.isNFCAvailable
+    @State private var isNFCAvailable = NFCManager.isNFCAvailable
+    @State private var bypassAvailabilityCheck = false
 
     var body: some View {
         Group {
-            if isNFCAvailable {
+            if isNFCAvailable || bypassAvailabilityCheck {
                 TabView {
                     ScannerView()
                         .tabItem {
@@ -22,7 +23,14 @@ struct RootTabView: View {
                 }
                 .tint(AppTheme.accent)
             } else {
-                NFCUnavailableView()
+                NFCUnavailableView(
+                    onRetryCheck: {
+                        isNFCAvailable = NFCManager.isNFCAvailable
+                    },
+                    onContinueAnyway: {
+                        bypassAvailabilityCheck = true
+                    }
+                )
             }
         }
         .preferredColorScheme(.dark)

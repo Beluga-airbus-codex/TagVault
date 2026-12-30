@@ -51,10 +51,15 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY=""
 
-      - name: Package IPA
+      - name: Embed NFC entitlements and package IPA
         run: |
           APP_PATH="build/Build/Products/Release-iphoneos/TagVault.app"
           test -d "$APP_PATH"
+          codesign --force --sign - \
+            --entitlements TagVault/Resources/TagVault.entitlements \
+            --timestamp=none \
+            "$APP_PATH"
+          codesign -d --entitlements - "$APP_PATH"
           mkdir -p Payload
           cp -R "$APP_PATH" Payload/
           zip -r -y TagVault-unsigned.ipa Payload

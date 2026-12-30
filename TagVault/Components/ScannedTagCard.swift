@@ -4,6 +4,8 @@ import UIKit
 struct ScannedTagCard: View {
     let snapshot: NFCTagSnapshot
     let onSaveTapped: () -> Void
+    let onRepeatTapped: () -> Void
+    let onRescanTapped: () -> Void
 
     @State private var copiedUID = false
 
@@ -29,15 +31,48 @@ struct ScannedTagCard: View {
 
             ndefSection
 
-            Button(action: onSaveTapped) {
-                Label("Сохранить в базу", systemImage: "square.and.arrow.down.fill")
-                    .font(.subheadline.weight(.semibold))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 13)
+            VStack(spacing: 10) {
+                Button(action: onRepeatTapped) {
+                    Label("Повторить NFC", systemImage: "arrow.triangle.2.circlepath.circle.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 13)
+                        .background(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .fill(snapshot.hasNDEFData ? AppTheme.accent : AppTheme.surfaceElevated)
+                        )
+                        .foregroundStyle(snapshot.hasNDEFData ? Color.white : AppTheme.textSecondary)
+                }
+                .buttonStyle(.plain)
+
+                HStack(spacing: 10) {
+                    Button(action: onSaveTapped) {
+                        Label("Сохранить в базу", systemImage: "square.and.arrow.down.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 12)
+                            .background(
+                                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                    .fill(AppTheme.surfaceElevated)
+                            )
+                            .foregroundStyle(AppTheme.textPrimary)
+                    }
+                    .buttonStyle(.plain)
+
+                    Button(action: onRescanTapped) {
+                        Image(systemName: "arrow.clockwise")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(width: 46, height: 44)
+                            .background(
+                                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                    .fill(AppTheme.surfaceElevated)
+                            )
+                            .foregroundStyle(AppTheme.textSecondary)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Повторить сканирование")
+                }
             }
-            .buttonStyle(.borderedProminent)
-            .tint(AppTheme.accent)
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
         .surfaceCard(cornerRadius: 22, padding: 18)
         .transition(.move(edge: .bottom).combined(with: .opacity))

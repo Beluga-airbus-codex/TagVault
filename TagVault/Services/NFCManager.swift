@@ -52,48 +52,35 @@ final class NFCManager {
     private(set) var isSessionActive = false
     private(set) var lastScannedTag: NFCTagSnapshot?
     private(set) var statusFeedback: NFCStatusFeedback?
+    private(set) var lastRepeatedLabel: String?
 
     var scanMode: NFCScanMode = .iso14443
 
     private var tagSession: NFCTagReaderSession?
     private var ndefSession: NFCNDEFReaderSession?
     private var activeProxy: SessionProxy?
+    private var lastWriteMessage: NFCNDEFMessage?
 
     static var isNFCAvailable: Bool {
-        NFCNDEFReaderSession.readingAvailable
+        NFCNDEFReaderSession.readingAvailable || NFCTagReaderSession.readingAvailable
+    }
+
+    var canRepeatLastWrite: Bool {
+        lastWriteMessage != nil
     }
 
     func startScanning() {
         guard Self.isNFCAvailable else {
-            statusFeedback = NFCStatusFeedback(kind: .error, message: "NFC не поддерживается на этом устройстве")
+            statusFeedback = NFCStatusFeedback(
+                kind: .error,
+                message: "CoreNFC недоступен: проверьте, что приложение подписано с NFC-правами (entitlements)"
+            )
             return
         }
 
         invalidateActiveSessions()
 
-        let proxy = SessionProxy(
-            onTagScanned: { [weak self] snapshot in
-                Task { @MainActor in
-                    self?.handleTagScanned(snapshot)
-                }
-            },
-            onWriteCompleted: { [weak self] message in
-                Task { @MainActor in
-                    self?.handleSuccess(message)
-                }
-            },
-            onFailure: { [weak self] kind, message in
-                Task { @MainActor in
-                    self?.handleFailure(kind: kind, message: message)
-                }
-            },
-            onSessionEnded: { [weak self] in
-                Task { @MainActor in
-                    self?.handleSessionEnded()
-                }
-            }
-        )
-
+        let proxy = makeProxy()
         activeProxy = proxy
         isSessionActive = true
         statusFeedback = NFCStatusFeedback(kind: .info, message: "Поднесите метку к верхней части iPhone")
@@ -129,11 +116,6 @@ final class NFCManager {
     }
 
     func startCloning(tag: SavedTag) {
-        guard Self.isNFCAvailable else {
-            statusFeedback = NFCStatusFeedback(kind: .error, message: "NFC не поддерживается на этом устройстве")
-            return
-        }
-
         guard let message = tag.makeNDEFMessage() else {
             statusFeedback = NFCStatusFeedback(
                 kind: .warning,
@@ -141,11 +123,67 @@ final class NFCManager {
             )
             return
         }
+        startWriting(message: message, label: tag.name)
+    }
+
+    func startRepeating(snapshot: NFCTagSnapshot) {
+        guard !snapshot.records.isEmpty else {
+            statusFeedback = NFCStatusFeedback(
+                kind: .warning,
+                message: "На метке нет NDEF-данных для повторения (iOS не позволяет клонировать только UID)"
+            )
+            return
+        }
+        let message = NFCNDEFMessage(records: snapshot.records.map { $0.makeNFCNDEFPayload() })
+        startWriting(message: message, label: snapshot.chipName)
+    }
+
+    func repeatLastWrite() {
+        guard let message = lastWriteMessage else { return }
+        startWriting(message: message, label: lastRepeatedLabel ?? "Метка")
+    }
+
+    func clearFeedback() {
+        statusFeedback = nil
+    }
+
+    func clearLastScannedTag() {
+        lastScannedTag = nil
+    }
+
+    private func startWriting(message: NFCNDEFMessage, label: String) {
+        guard Self.isNFCAvailable else {
+            statusFeedback = NFCStatusFeedback(
+                kind: .error,
+                message: "CoreNFC недоступен: проверьте подпись приложения с NFC-правами"
+            )
+            return
+        }
 
         invalidateActiveSessions()
 
-        let proxy = SessionProxy(
-            onTagScanned: { _ in },
+        lastWriteMessage = message
+        lastRepeatedLabel = label
+
+        let proxy = makeProxy()
+        proxy.ndefOperation = .write(message)
+        activeProxy = proxy
+        isSessionActive = true
+        statusFeedback = NFCStatusFeedback(kind: .info, message: "Поднесите пустую метку")
+
+        let session = NFCNDEFReaderSession(delegate: proxy, queue: nil, invalidateAfterFirstRead: false)
+        session.alertMessage = "Поднесите пустую метку"
+        ndefSession = session
+        session.begin()
+    }
+
+    private func makeProxy() -> SessionProxy {
+        SessionProxy(
+            onTagScanned: { [weak self] snapshot in
+                Task { @MainActor in
+                    self?.handleTagScanned(snapshot)
+                }
+            },
             onWriteCompleted: { [weak self] text in
                 Task { @MainActor in
                     self?.handleSuccess(text)
@@ -162,24 +200,6 @@ final class NFCManager {
                 }
             }
         )
-
-        proxy.ndefOperation = .write(message)
-        activeProxy = proxy
-        isSessionActive = true
-        statusFeedback = NFCStatusFeedback(kind: .info, message: "Поднесите пустую метку")
-
-        let session = NFCNDEFReaderSession(delegate: proxy, queue: nil, invalidateAfterFirstRead: false)
-        session.alertMessage = "Поднесите пустую метку"
-        ndefSession = session
-        session.begin()
-    }
-
-    func clearFeedback() {
-        statusFeedback = nil
-    }
-
-    func clearLastScannedTag() {
-        lastScannedTag = nil
     }
 
     private func invalidateActiveSessions() {

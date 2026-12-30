@@ -8,8 +8,28 @@ on:
   workflow_dispatch:
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate project manifests and assets
+        run: |
+          python3 -c '
+          import json, os, xml.etree.ElementTree as ET
+          for p in ["TagVault/Resources/Info.plist", "TagVault/Resources/TagVault.entitlements", "TagVault.xcodeproj/xcshareddata/xcschemes/TagVault.xcscheme"]:
+              ET.parse(p)
+          for root, _, files in os.walk("TagVault/Resources/Assets.xcassets"):
+              for f in files:
+                  if f.endswith(".json"):
+                      json.load(open(os.path.join(root, f)))
+          assert os.path.isfile("TagVault/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png")
+          print("Project manifests and AppIcon validated successfully")
+          '
+
   build:
-    runs-on: macos-latest
+    runs-on: macos-26-intel
 
     steps:
       - name: Checkout
